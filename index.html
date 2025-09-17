@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instagram Clone</title>
+
+  <!-- Remix Icon CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet"/>
+  
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fafafa;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Reel Container */
+    #container {
+      position: relative;
+      width: 350px;
+      height: 500px;
+      margin-top: 20px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.15);
+      background: black;
+    }
+
+    #container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .big-heart {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      font-size: 110px;
+      color: white;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0);
+      transition: transform 0.4s ease, opacity 0.4s ease;
+      pointer-events: none;
+      text-shadow: 0 0 15px rgba(0,0,0,0.6);
+    }
+
+    .big-heart.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.2);
+    }
+
+    /* Action Buttons */
+    #actions {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      width: 350px;
+      margin-top: 8px;
+      gap: 16px;
+    }
+
+    #actions button {
+      background: none;
+      border: none;
+      font-size: 25px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #likeBtn i {
+      color: #333;
+      transition: color 0.3s;
+    }
+
+    #likeBtn.liked i {
+      color: #e0245e;
+    }
+
+    #commentBox {
+      width: 350px;
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+    }
+
+    #commentInput {
+      flex: 1;
+      padding: 8px;
+      border-radius: 20px;
+      border: 1px solid #ddd;
+      outline: none;
+    }
+
+    #sendBtn {
+      border: none;
+      background: #0095f6;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    #comments {
+      width: 350px;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .comment {
+      padding: 4px 0;
+      border-bottom: 1px solid #eee;
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- Reel Section -->
+  <div id="container">
+    <!-- YouTube Embed (Replace VIDEO_ID with your video ID) -->
+    <iframe 
+      src="https://www.youtube.com/embed/5whkCF7TgZ0?autoplay=1&mute=1&loop=1&playlist=5whkCF7TgZ0" 
+      title="YouTube video player" 
+      allow="autoplay; encrypted-media; picture-in-picture" 
+      allowfullscreen>
+    </iframe>
+
+    <!-- Big heart for double-tap animation -->
+    <i class="ri-heart-3-fill big-heart"></i>
+  </div>
+
+  <!-- Actions -->
+  <div id="actions">
+    <button id="likeBtn"><i class="ri-heart-3-fill"></i> <span id="likeCount">0</span></button>
+    <button id="commentBtn"><i class="ri-chat-3-line"></i></button>
+    <button><i class="ri-send-plane-line"></i></button>
+  </div>
+
+  <!-- Comment Input -->
+  <div id="commentBox" style="display:none;">
+    <input type="text" id="commentInput" placeholder="Add a comment..."/>
+    <button id="sendBtn">Post</button>
+  </div>
+
+  <!-- Comment List -->
+  <div id="comments"></div>
+
+  <script>
+    const container = document.getElementById("container");
+    const bigHeart = document.querySelector(".big-heart");
+    const likeBtn = document.getElementById("likeBtn");
+    const likeCount = document.getElementById("likeCount");
+    const commentBtn = document.getElementById("commentBtn");
+    const commentBox = document.getElementById("commentBox");
+    const commentInput = document.getElementById("commentInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const comments = document.getElementById("comments");
+
+    let liked = false;
+    let count = 0;
+
+    // Double tap to like (on container)
+    container.addEventListener("dblclick", () => {
+      if (!liked) {
+        liked = true;
+        count++;
+        likeCount.textContent = count;
+        likeBtn.classList.add("liked");
+      }
+      bigHeart.classList.add("show");
+      setTimeout(() => bigHeart.classList.remove("show"), 600);
+    });
+
+    // Like button click
+    likeBtn.addEventListener("click", () => {
+      if (!liked) {
+        liked = true;
+        count++;
+        likeBtn.classList.add("liked");
+      } else {
+        liked = false;
+        count--;
+        likeBtn.classList.remove("liked");
+      }
+      likeCount.textContent = count;
+    });
+
+    // Show/Hide comment box
+    commentBtn.addEventListener("click", () => {
+      commentBox.style.display = commentBox.style.display === "none" ? "flex" : "none";
+    });
+
+    // Add comment
+    sendBtn.addEventListener("click", () => {
+      const text = commentInput.value.trim();
+      if (text !== "") {
+        const div = document.createElement("div");
+        div.className = "comment";
+        div.textContent = text;
+        comments.appendChild(div);
+        commentInput.value = "";
+      }
+    });
+  </script>
+</body>
+</html>
